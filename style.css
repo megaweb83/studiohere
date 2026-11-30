@@ -1108,3 +1108,56 @@ a.ci-val:hover{color:var(--accent-2)}
 .progress span{background:linear-gradient(90deg,var(--accent-2) 0%,var(--accent) 60%,#FFF8B0 100%)}
 .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent-2);background:rgba(255,214,10,.06)}
 .contact-form .opt:hover{border-color:rgba(255,255,255,.26)}
+
+/* =========================================================================
+   STORE — digital goods (NAVER SMARTSTORE)
+   ========================================================================= */
+.store-grid{
+  display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(16px,2.2vw,30px);align-items:stretch;
+}
+.store-card{
+  position:relative;display:flex;flex-direction:column;gap:14px;isolation:isolate;
+  padding:clamp(24px,2.8vw,38px);border-radius:24px;background:var(--ink);color:var(--ivory);
+  overflow:hidden;transition:transform .5s var(--ease),box-shadow .5s var(--ease);
+}
+.store-card::before{
+  content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;z-index:-1;
+  background:radial-gradient(circle,rgba(255,214,10,.26),transparent 68%);
+}
+.store-card:hover{transform:translateY(-3px);box-shadow:0 26px 60px -36px rgba(6,6,8,.6)}
+.store-kicker{font-family:var(--sans);font-size:9.5px;letter-spacing:.22em;color:var(--accent-2);font-weight:500}
+.store-title{
+  font-family:var(--sans);font-size:clamp(21px,2.3vw,29px);line-height:1.16;letter-spacing:-.012em;font-weight:600;
+}
+.store-meta{font-family:var(--kr);font-size:13px;line-height:1.85;color:var(--muted-d);letter-spacing:-.01em}
+.store-go{
+  margin-top:auto;display:inline-flex;align-items:center;gap:9px;align-self:flex-start;
+  height:44px;padding:0 20px;border-radius:999px;background:var(--accent-2);color:var(--yellow-ink);
+  font-size:12.5px;font-weight:600;letter-spacing:.01em;transition:background .35s;
+}
+.store-go svg{transition:transform .4s var(--ease)}
+.store-card:hover .store-go{background:var(--accent)}
+.store-card:hover .store-go svg{transform:translateX(4px)}
+
+.store-list{
+  display:grid;gap:1px;margin:0;padding:1px;list-style:none;
+  background:var(--line-l);border-radius:24px;overflow:hidden;
+}
+.store-list a{
+  display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:12px;
+  padding:15px 20px;background:var(--ivory);transition:background .35s;
+}
+.store-list li:first-child a{border-radius:23px 23px 0 0}
+.store-list li:last-child a{border-radius:0 0 23px 23px}
+.store-list a:hover{background:#fff}
+.store-item-no{font-family:var(--sans);font-size:9.5px;letter-spacing:.1em;color:var(--muted-l2)}
+.store-item-name{font-family:var(--kr);font-size:13.5px;font-weight:600;letter-spacing:-.015em;color:var(--ink)}
+.store-item-spec{font-family:var(--kr);font-size:11.5px;color:var(--muted-l);white-space:nowrap}
+
+.menu.is-open .menu-links a:nth-child(7){transition-delay:.30s}
+
+@media (max-width:900px){
+  .store-grid{grid-template-columns:1fr}
+  .store-list a{padding:14px 16px}
+  .store-item-spec{display:none}
+}
